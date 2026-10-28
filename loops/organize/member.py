@@ -167,7 +167,7 @@ def createExtUser(person, principal=None, updateIfExists=False):
         return
     if principal is None:
         principal = getInternalPrincipal(person.userId, person.context)
-    from scopes.org import user
+    from scopes.web.auth import user
     u = user.User(principal.login, person.email, #principal.password,
                   firstName=person.firstName or '', 
                   lastName=person.lastName or '')
