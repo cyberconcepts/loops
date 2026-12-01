@@ -19,6 +19,7 @@ def patched_getId(self, ob):
 def patched_register(self, ob):
     uid = base_register(self, ob)
     ob._uid_int = uid
+    #print('*** patched_register:', uid)
     return uid
 
 IntIds.getId = patched_getId
