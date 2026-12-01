@@ -44,11 +44,13 @@ def migrate_concept(obj, cls, storage=None, container=None,
     container.upsert(tr)
     ouid = data['_uid_int']
     storage.storeUid(ouid, cls.prefix, tr.trackId)
+    obj.__mig_uid__ = tr.uid
+    obj.__mig_ts__ = int(datetime.timestamp(datetime.now()))
     return tr
 
-def migrate(loopsRoot, typeName, objects=None,
-           cls=concept.Concept, migrateObject=migrate_concept,
-           start=0, stop=None, step=10, autoDelete=False):
+def migrate(loopsRoot, typeName, cls, objects=None,
+            migrateObject=migrate_concept,
+            start=0, stop=None, step=10):
     storage = util.getStorage(loopsRoot)
     container = storage.getContainer(cls)
     if objects is None:
@@ -57,8 +59,6 @@ def migrate(loopsRoot, typeName, objects=None,
         objects = concepts[typeName].getChildren([hasType])
     for ix, obj in enumerate(objects):
         tr = migrateObject(obj, cls, storage=storage, container=container)
-        if autoDelete:
-            del obj.__parent__[obj.__name__]
         if divmod(ix+1, step)[1] == 0:
             print('*** migrated %d' % (ix + 1 + start))
             storage.commit()
