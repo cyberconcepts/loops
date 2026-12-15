@@ -24,7 +24,7 @@ def setup_track(adobj, head=None):
     if pr is not None:
         data['_principal_roles'] = transform_principal_roles(pr)
     data['_uid_int'] = int(util.getUidForObject(obj))
-    print('***', head, data)
+    #print('***', head, data)
     return head, data
  
 def migrate_concept(obj, cls, storage=None, container=None, 
@@ -73,5 +73,6 @@ def transform(val):
     return val
 
 def transform_principal_roles(pr):
-    return [(role, principal, setting.getName()) for role, principal, setting in pr]
+    return [(role, principal, setting.getName()) 
+            for role, principal, setting in pr.getAllCells()]
 
