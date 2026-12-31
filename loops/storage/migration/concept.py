@@ -35,6 +35,7 @@ def setup_track(adobj, head=None):
  
 def migrate_concept(obj, cls, storage=None, container=None, 
                     setupTrack=setup_track, skip_migrated=True):
+    obj = baseObject(obj)
     mig_uid = getattr(obj, '__mig_uid__', None)
     if skip_migrated and mig_uid is not None:
         return None
